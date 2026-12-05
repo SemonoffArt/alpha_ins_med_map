@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Клиники по программе — карта России</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="manky.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
+<link rel="stylesheet" href="vendor/markercluster/MarkerCluster.Default.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <img src="manky.png" alt="">
+      </div>
+      <div class="titles">
+        <h1>Клиники по программе</h1>
+        <p id="subtitle">Карта участников программы</p>
+      </div>
+    </div>
+    <div class="topstats">
+      <div class="stat"><span id="statClinics">—</span><small>клиник</small></div>
+      <div class="stat"><span id="statPoints">—</span><small>адресов</small></div>
+      <div class="stat"><span id="statCities">—</span><small>городов</small></div>
+    </div>
+    <button class="icon-btn" id="infoBtn" aria-label="О данных" title="О данных">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm-1-5h2v-6h-2v6Zm0-8h2V5h-2v2Z"/></svg>
+    </button>
+    <button class="icon-btn mobile-only" id="togglePanel" aria-label="Показать список">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M4 6h16v2H4V6Zm0 5h16v2H4v-2Zm0 5h16v2H4v-2Z"/></svg>
+    </button>
+  </header>
+
+  <aside class="panel" id="panel">
+    <div class="panel-head">
+      <button class="city-select" id="cityBtn" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="18" height="18" class="cs-icon"><path fill="currentColor" d="M12 2c-3.9 0-7 3.1-7 7 0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7Zm0 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"/></svg>
+        <span class="cs-text">
+          <small>Населённый пункт</small>
+          <b id="cityName">Все города</b>
+        </span>
+        <span class="cs-count" id="cityCount"></span>
+        <svg viewBox="0 0 24 24" width="16" height="16" class="cs-chevron"><path fill="currentColor" d="M7 10l5 5 5-5H7Z"/></svg>
+      </button>
+
+      <div class="search">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 1 0 3.5 10.9l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
+        <input id="search" type="search" placeholder="Клиника или улица…" autocomplete="off" spellcheck="false">
+        <button class="clear" id="clearSearch" hidden aria-label="Очистить">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4L10.6 10.6l6.3-6.3z"/></svg>
+        </button>
+      </div>
+
+      <div class="filters">
+        <div class="segmented" role="group" aria-label="Тип доступа">
+          <button data-access="all" class="active">Все</button>
+          <button data-access="прямой">Прямой</button>
+          <button data-access="по гп">По ГП</button>
+        </div>
+        <div class="codes" id="codes" aria-label="Фильтр по кодам"></div>
+      </div>
+
+      <div class="resultbar">
+        <span id="resultText">Загрузка…</span>
+        <button id="resetBtn" class="link" hidden>Сбросить</button>
+      </div>
+    </div>
+
+    <div class="list" id="list" role="list"></div>
+    <div class="panel-foot">
+      <span>Данные: «Клиники по программе.xlsx»</span>
+      <span>Карта: © OpenStreetMap, HOT, Esri</span>
+    </div>
+  </aside>
+
+  <main class="map-wrap">
+    <div id="map"></div>
+    <div class="map-legend">
+      <div><i class="dot direct"></i> Прямой доступ</div>
+      <div><i class="dot gp"></i> По ГП</div>
+    </div>
+    <div class="map-tools">
+      <button id="locateBtn" title="Показать мой город">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm8.9 3a9 9 0 0 0-7.9-7.9V1h-2v2.1A9 9 0 0 0 3.1 11H1v2h2.1a9 9 0 0 0 7.9 7.9V23h2v-2.1a9 9 0 0 0 7.9-7.9H23v-2h-2.1ZM12 19a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg>
+      </button>
+      <button id="fitBtn" title="Показать всё в выбранном городе">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M4 4h6v2H6v4H4V4Zm10 0h6v6h-2V6h-4V4ZM4 14h2v4h4v2H4v-6Zm14 0h2v6h-6v-2h4v-4Z"/></svg>
+      </button>
+    </div>
+    <div id="mapStatus" class="map-status" hidden></div>
+  </main>
+
+  <!-- выбор населённого пункта -->
+  <div class="modal" id="cityModal" hidden>
+    <div class="modal-card city-modal" role="dialog" aria-modal="true" aria-labelledby="cityModalTitle">
+      <div class="city-modal-head">
+        <h2 id="cityModalTitle">Выберите населённый пункт</h2>
+        <button class="modal-close" id="cityClose" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4L10.6 10.6l6.3-6.3z"/></svg>
+        </button>
+      </div>
+      <div class="search city-search">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M10 4a6 6 0 1 0 3.5 10.9l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
+        <input id="citySearch" type="search" placeholder="Начните вводить название…" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="city-list" id="cityList" role="listbox"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="infoModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+      <button class="modal-close" id="infoClose" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4L10.6 10.6l6.3-6.3z"/></svg>
+      </button>
+      <h2 id="infoTitle">О данных</h2>
+      <p>Приложение собрано из файла <b>«Клиники по программе.xlsx»</b> целиком: <b id="infoTotals">—</b>.
+        Города определялись по колонке «Город», а там, где она пустая — по адресу.</p>
+      <ul>
+        <li><b>Прямой доступ</b> и <b>По ГП</b> — значения колонки «Унифицированный Доступ».</li>
+        <li><b>Метки</b> (п, с, г, в, э, а) — коды из колонки «Риски»; легенды к ним в файле нет, поэтому они показаны как есть и служат фильтром.</li>
+        <li>Кнопка над поиском открывает выбор населённого пункта; в режиме «Все города» на карте — города, размер точки соответствует числу клиник.</li>
+        <li>Точные адреса есть у каждой клиники в карточке списка. <b>7 969 клиник</b> (39 городов, включая Москву, Санкт-Петербург, Екатеринбург, Сочи, Иркутск, Красноярск, Челябинск, Омск, Томск, Магадан и все города-миллионники) геокодированы до дома; остальные показаны точкой в центре города, а ссылка «найти адрес на карте» в карточке открывает точный адрес в Яндекс.Картах.</li>
+        <li>Подложка «Улицы OSM» — живые тайлы OpenStreetMap, обновляются вскоре после правок базы.</li>
+      </ul>
+      <p class="muted">Данные не являются медицинской рекомендацией. Проверяйте актуальность адреса и участие клиники в программе.</p>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/markercluster/leaflet.markercluster.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
