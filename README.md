@@ -6,12 +6,12 @@
 
 **Интерактивная карта медицинских учреждений программы: 15 257 клиник в 1 132 населённых пунктах России**
 
-[![Лицензия](https://img.shields.io/badge/лицензия-MIT-2ea44f?style=flat-square)](LICENSE)
-[![Данные](https://img.shields.io/badge/данные-OpenStreetMap-7ebc6f?style=flat-square&logo=openstreetmap&logoColor=white)](https://www.openstreetmap.org)
+[![Лицензия](https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-2ea44f?style=flat-square)](LICENSE)
+[![Данные](https://img.shields.io/badge/%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5-OpenStreetMap-7ebc6f?style=flat-square&logo=openstreetmap&logoColor=white)](https://www.openstreetmap.org)
 [![Leaflet](https://img.shields.io/badge/Leaflet-1.9-199900?style=flat-square&logo=leaflet&logoColor=white)](https://leafletjs.com)
 [![Python](https://img.shields.io/badge/Python-3.x-3776ab?style=flat-square&logo=python&logoColor=white)](https://www.python.org)
 [![Node.js](https://img.shields.io/badge/Node.js-18%2B-339933?style=flat-square&logo=node.js&logoColor=white)](https://nodejs.org)
-[![Клиник](https://img.shields.io/badge/клиник-15%20257-0f766e?style=flat-square)](#данные)
+[![Клиник](https://img.shields.io/badge/%D0%BA%D0%BB%D0%B8%D0%BD%D0%B8%D0%BA-15%20257-0f766e?style=flat-square)](#данные)
 
 <img src="ek_clinics_map/preview/map_all.jpg" alt="Скриншот карты клиник" width="100%">
 
@@ -139,7 +139,7 @@ python merge_all.py        # всё -> ek_clinics_map/data.js
 **Семёнов Артемий**
 
 [![GitHub](https://img.shields.io/badge/GitHub-SemonoffArt-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/SemonoffArt)
-[![Сайт](https://img.shields.io/badge/сайт-semonoffart.github.io-0f766e?style=flat-square&logo=googlechrome&logoColor=white)](https://semonoffart.github.io/)
+[![Сайт](https://img.shields.io/badge/%D1%81%D0%B0%D0%B9%D1%82-semonoffart.github.io-0f766e?style=flat-square&logo=googlechrome&logoColor=white)](https://semonoffart.github.io/)
 
 ## Лицензия
 
@@ -149,4 +149,5 @@ python merge_all.py        # всё -> ek_clinics_map/data.js
 
 <div align="center"><sub>Данные носят информационный характер и не заменяют условия договора страхования.<br>
 Персональные данные застрахованных в репозиторий не включаются.</sub></div>
+
 
