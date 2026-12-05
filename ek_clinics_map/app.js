@@ -1,4 +1,4 @@
-/* Клиники по программе — карта России с выбором населённого пункта */
+﻿/* Клиники по программе — карта России с выбором населённого пункта */
 (function () {
   'use strict';
 
@@ -396,7 +396,7 @@
     if (state.cityId === null) {
       var n = visibleCities.length;
       resultText.textContent = n
-        ? n + ' ' + plural(n, 'город', 'города', 'городов') + ' · ' +
+        ? fmt(n) + ' ' + plural(n, 'город', 'города', 'городов') + ' · ' +
           fmt(visibleCities.reduce(function (s, x) { return s + x.count; }, 0)) + ' клиник'
         : 'Ничего не найдено';
     } else {
@@ -619,7 +619,7 @@
     // встроенный просмотрщик PDF считает масштаб по размеру iframe,
     // поэтому адрес ставим уже после показа окна
     if (!memoFrame.getAttribute('src')) {
-      setTimeout(function () { memoFrame.setAttribute('src', 'pamyatka.pdf#zoom=page-width'); }, 40);
+      setTimeout(function () { memoFrame.setAttribute('src', 'pamyatka.html'); }, 40);
     }
   });
   document.getElementById('memoClose').addEventListener('click', function () { memoModal.hidden = true; });
@@ -645,7 +645,9 @@
   // ---------- boot ----------
   document.getElementById('infoTotals').textContent =
     fmt(DATA.meta.totalClinics) + ' клиник в ' + fmt(DATA.meta.totalCities) + ' населённых пунктах';
-  subtitle.textContent = DATA.meta.totalCities + ' городов · ' + fmt(DATA.meta.totalClinics) + ' клиник';
+  subtitle.textContent = fmt(DATA.meta.totalCities) + ' ' + plural(DATA.meta.totalCities, 'город', 'города', 'городов') +
+    ' · ' + fmt(DATA.meta.totalClinics) + ' ' + plural(DATA.meta.totalClinics, 'клиника', 'клиники', 'клиник') +
+    ' программы ДМС';
 
   var bootCity = /^#city(\d+)$/.test(location.hash) ? Number(location.hash.replace('#city', '')) : null;
   update();
@@ -665,3 +667,4 @@
   }
   window.__APP__ = { state: state, cities: cities, clinicsByCity: clinicsByCity, selectCity: selectCity, map: map };
 })();
+
