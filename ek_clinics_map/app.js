@@ -1,4 +1,4 @@
-/* Клиники по программе — карта России с выбором населённого пункта */
+﻿/* Клиники по программе — карта России с выбором населённого пункта */
 (function () {
   'use strict';
 
@@ -533,6 +533,31 @@
     });
   });
 
+  // ---------- счётчик посещений ----------
+  // Внешний сервис visitorbadge.io: отдаёт SVG со счётчиком и разрешает CORS.
+  // Счётчик не использует cookie и не собирает персональные данные; при недоступности скрывается.
+  (function initVisitCounter() {
+    var wrap = document.getElementById('visitCounter');
+    var text = document.getElementById('visitCountText');
+    if (!wrap || !text) return;
+
+    var url = 'https://api.visitorbadge.io/api/visitors?path=semonoffart.github.io%2Falpha_ins_med_map&label=visits&countColor=%230f766e';
+    var controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) controller.abort(); }, 7000);
+
+    fetch(url, { signal: controller ? controller.signal : undefined, cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.text() : Promise.reject(new Error('HTTP ' + r.status)); })
+      .then(function (svg) {
+        clearTimeout(timer);
+        var m = svg.match(/VISITS:\s*([\d\s.,]+)/i) || svg.match(/>([\d\s.,]+)<\/text>/);
+        var n = m ? parseInt(m[1].replace(/[^\d]/g, ''), 10) : NaN;
+        if (!n || isNaN(n)) return;
+        text.textContent = fmt(n) + ' ' + plural(n, 'просмотр', 'просмотра', 'просмотров');
+        wrap.hidden = false;
+        wrap.title = 'Всего просмотров страницы (visitorbadge.io)';
+      })
+      .catch(function () { clearTimeout(timer); });
+  })();
   // ---------- подсказка о типах доступа ----------
   var accessBtn = document.getElementById('accessHelp');
   var accessPop = document.getElementById('accessPop');
@@ -685,4 +710,5 @@
   }
   window.__APP__ = { state: state, cities: cities, clinicsByCity: clinicsByCity, selectCity: selectCity, map: map };
 })();
+
 
