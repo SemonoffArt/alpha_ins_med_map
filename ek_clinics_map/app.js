@@ -1,4 +1,4 @@
-﻿/* Клиники по программе — карта России с выбором населённого пункта */
+/* Клиники по программе — карта России с выбором населённого пункта */
 (function () {
   'use strict';
 
@@ -240,7 +240,6 @@
   function clinicRow(c, showAddr) {
     var isDirect = c.access === 'прямой';
     var badges = '<span class="badge ' + (isDirect ? 'direct' : 'gp') + '">' + (isDirect ? 'Прямой доступ' : 'По ГП') + '</span>';
-    c.codes.forEach(function (k) { badges += '<span class="badge" title="Код из колонки «Риски»">метка ' + esc(k) + '</span>'; });
     return '<div class="clinic">' +
       '<div class="name">' + esc(c.brand) + '</div>' +
       (showAddr ? '<div class="legal">' + esc(c.short) + '</div>' : (c.legal && norm(c.legal) !== norm(c.brand) ? '<div class="legal">' + esc(c.legal) + '</div>' : '')) +
@@ -381,7 +380,6 @@
         '<span>' + esc(c.short || c.address) + '</span></div>' +
         '<div class="badges">' +
         '<span class="badge ' + (c.access === 'прямой' ? 'direct' : 'gp') + '">' + (c.access === 'прямой' ? 'Прямой доступ' : 'По ГП') + '</span>' +
-        c.codes.map(function (k) { return '<span class="badge" title="Код из колонки «Риски»">метка ' + esc(k) + '</span>'; }).join('') +
         (approx ? '<span class="badge approx">' + (p.precision === 'city' ? 'город' : 'адрес приблизительно') + '</span>' : '') +
         '</div>' +
         (p.precision === 'city'
