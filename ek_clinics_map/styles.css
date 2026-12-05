@@ -152,27 +152,6 @@ html, body {
   box-shadow: 0 1px 3px rgba(20, 36, 46, .12);
 }
 
-.codes { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip {
-  height: 26px;
-  padding: 0 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: var(--surface);
-  color: var(--muted);
-  font-size: 12px;
-  font-weight: 550;
-  cursor: pointer;
-  transition: all .15s;
-}
-.chip:hover { border-color: #c8d4dc; color: var(--text); }
-.chip.active {
-  background: var(--accent-soft);
-  border-color: #9fd4cd;
-  color: var(--accent);
-}
-.chip .n { opacity: .6; margin-left: 4px; font-weight: 500; }
-
 .resultbar {
   display: flex; align-items: center; justify-content: space-between;
   font-size: 12.5px; color: var(--muted);

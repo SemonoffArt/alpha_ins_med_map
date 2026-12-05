@@ -10,7 +10,6 @@
     cityId: null,
     q: '',
     access: 'all',
-    codes: new Set(),
     selectedClinic: null,
     selectedPoint: null
   };
@@ -100,11 +99,6 @@
   // ---------- filters ----------
   function clinicMatches(c) {
     if (state.access !== 'all' && c.access !== state.access) return false;
-    if (state.codes.size) {
-      var ok = false;
-      for (var i = 0; i < c.codes.length; i++) if (state.codes.has(c.codes[i])) { ok = true; break; }
-      if (!ok) return false;
-    }
     if (state.q) {
       var terms = state.q.split(' ').filter(Boolean);
       for (var t = 0; t < terms.length; t++) if (c.hay.indexOf(terms[t]) < 0) return false;
@@ -124,7 +118,7 @@
     if (state.cityId === null) {
       // city mode list: aggregate counts over all clinics
       var counts = new Map();
-      var strict = state.access !== 'all' || state.codes.size > 0;
+      var strict = state.access !== 'all';
       points.forEach(function (p) {
         var city = cityById.get(p.cityId);
         var nameHit = !state.q || city.hay.indexOf(state.q) >= 0;
@@ -414,7 +408,7 @@
     statClinics.textContent = fmt(DATA.meta.totalClinics);
     statPoints.textContent = fmt(DATA.meta.totalPoints);
     statCities.textContent = fmt(DATA.meta.totalCities);
-    var filtered = state.q || state.access !== 'all' || state.codes.size;
+    var filtered = state.q || state.access !== 'all';
     resetBtn.hidden = !filtered;
     clearBtn.hidden = !state.q;
   }
@@ -525,10 +519,9 @@
   });
   clearBtn.addEventListener('click', function () { searchEl.value = ''; state.q = ''; update(); searchEl.focus(); });
   resetBtn.addEventListener('click', function () {
-    state.q = ''; state.access = 'all'; state.codes.clear();
+    state.q = ''; state.access = 'all';
     searchEl.value = '';
     document.querySelectorAll('.segmented button').forEach(function (b) { b.classList.toggle('active', b.dataset.access === 'all'); });
-    document.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('active'); });
     update();
   });
   document.querySelectorAll('.segmented button').forEach(function (b) {
@@ -538,20 +531,6 @@
       state.access = b.dataset.access;
       update();
     });
-  });
-
-  var codesEl = document.getElementById('codes');
-  codesEl.innerHTML = (DATA.meta.codes || []).map(function (e) {
-    return '<button class="chip" data-code="' + esc(e[0]) + '" title="Код из колонки «Риски»">' + esc(e[0]) +
-      '<span class="n">' + e[1] + '</span></button>';
-  }).join('');
-  codesEl.addEventListener('click', function (e) {
-    var chip = e.target.closest('.chip');
-    if (!chip) return;
-    var code = chip.dataset.code;
-    if (state.codes.has(code)) { state.codes.delete(code); chip.classList.remove('active'); }
-    else { state.codes.add(code); chip.classList.add('active'); }
-    update();
   });
 
   document.getElementById('fitBtn').addEventListener('click', function () {
