@@ -6,6 +6,7 @@
 
 **Интерактивная карта медицинских учреждений программы: 15 257 клиник в 1 132 населённых пунктах России**
 
+[![Демо](https://img.shields.io/badge/%D0%BE%D1%82%D0%BA%D1%80%D1%8B%D1%82%D1%8C-%D0%B4%D0%B5%D0%BC%D0%BE-0f766e?style=flat-square)](https://semonoffart.github.io/alpha_ins_med_map/)
 [![Лицензия](https://img.shields.io/badge/%D0%BB%D0%B8%D1%86%D0%B5%D0%BD%D0%B7%D0%B8%D1%8F-MIT-2ea44f?style=flat-square)](LICENSE)
 [![Данные](https://img.shields.io/badge/%D0%B4%D0%B0%D0%BD%D0%BD%D1%8B%D0%B5-OpenStreetMap-7ebc6f?style=flat-square&logo=openstreetmap&logoColor=white)](https://www.openstreetmap.org)
 [![Leaflet](https://img.shields.io/badge/Leaflet-1.9-199900?style=flat-square&logo=leaflet&logoColor=white)](https://leafletjs.com)
@@ -85,6 +86,8 @@
 
 ## Быстрый старт
 
+**Онлайн:** https://semonoffart.github.io/alpha_ins_med_map/ — ничего устанавливать не нужно.
+
 ```bash
 git clone https://github.com/SemonoffArt/alpha_ins_med_map.git
 cd alpha_ins_med_map
@@ -149,5 +152,6 @@ python merge_all.py        # всё -> ek_clinics_map/data.js
 
 <div align="center"><sub>Данные носят информационный характер и не заменяют условия договора страхования.<br>
 Персональные данные застрахованных в репозиторий не включаются.</sub></div>
+
 
 
