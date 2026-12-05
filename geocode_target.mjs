@@ -1,8 +1,9 @@
 ﻿// Targeted address geocoding for a fixed city list (fills gaps and typos in street names).
 import fs from 'node:fs';
 
-const CITIES = ['астрахань', 'магнитогорск', 'иркутск', 'красноярск', 'краснодар', 'сочи',
+const DEFAULT_CITIES = ['астрахань', 'магнитогорск', 'иркутск', 'красноярск', 'краснодар', 'сочи',
   'челябинск', 'омск', 'томск', 'магадан'];
+const CITIES = process.env.CITIES ? process.env.CITIES.split(',').map(s => s.trim()).filter(Boolean) : DEFAULT_CITIES;
 
 const records = JSON.parse(fs.readFileSync('all_records.json', 'utf8'));
 const OUT = 'addr_cache.json';
@@ -33,11 +34,16 @@ const TYPO = [
   [/имени\s+газеты\s+правда/gi, 'Газеты Правды'],
   [/2я\s+хабаровская/gi, '2-я Хабаровская'],
   [/Карла-Маркса/gi, 'Карла Маркса'],
+  [/Х\.Намсараева/gi, 'Хоца Намсараева'],
+  [/Клашникова/gi, 'Калашникова'],
+  [/Линхвоина/gi, 'Линховоина'],
+  [/Стоителей/gi, 'Строителей'],
+  [/Хахолова/gi, 'Хахалова'],
 ];
 
 function normStreet(raw, city) {
   let s = raw.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').trim();
-  s = s.replace(/^(край|обл\.?|область|респ\.?|республика)\s+[А-Яа-яЁё\-]+\.?,?\s*/i, '');
+  s = s.replace(/^(край|обл\.?|область|респ\.?|республика)\s*[А-Яа-яЁё\-]*\.?,?\s*/i, '');
   if (city) s = s.replace(new RegExp('^' + city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*,?\\s*', 'i'), '');
   s = s.replace(/^(г\.?|город)\s+/i, '').trim();
   for (const [re, rep] of TYPO) s = s.replace(re, rep);
@@ -75,10 +81,16 @@ async function geocode(query) {
 const jobs = [];
 for (const r of records) {
   if (!CITIES.includes(r.ckey)) continue;
+  let street = r.street;
+  let house = r.house;
+  if (!house) {
+    const m = street.match(/^(.*?)[,\s]+(\d+[0-9A-Za-zА-Яа-яЁё\/\-]*)$/);
+    if (m && m[1].trim().length > 2) { street = m[1].trim(); house = m[2]; }
+  }
   const key = `${r.ckey}|${r.street}|${r.house}`;
   if (cache[key] && cache[key].lat) continue;
   if (jobs.some(j => j.key === key)) continue;
-  jobs.push({ key, city: r.city, street: r.street, house: r.house });
+  jobs.push({ key, city: r.city, street, house });
 }
 console.log('cities:', CITIES.length, 'addresses to geocode:', jobs.length);
 
@@ -119,4 +131,6 @@ for (const job of jobs) {
 }
 fs.writeFileSync(OUT, JSON.stringify(cache), 'utf8');
 console.log('DONE', fixed, 'of', jobs.length);
+
+
 
