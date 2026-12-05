@@ -12,7 +12,7 @@
 │  ├─ data.js                 данные (генерируется, ~3,7 МБ)
 │  ├─ manky.png               логотип в шапке
 │  ├─ favicon.ico             иконка вкладки
-│  ├─ pamyatka.pdf            исходная памятка (PDF, 13 страниц)
+│  ├─ pamyatka.pdf            PDF-версия выжимки (без персональных данных)
 │  ├─ pamyatka.html           выжимка памятки для страницы (без персональных данных)
 │  ├─ vendor/                 Leaflet + markercluster (локально)
 │  ├─ preview/                скриншоты
@@ -43,3 +43,4 @@ python merge_all.py        # всё -> ek_clinics_map/data.js
 ## Автор
 
 **Семёнов Артемий** — GitHub: https://github.com/SemonoffArt · Сайт: https://semonoffart.github.io/
+
