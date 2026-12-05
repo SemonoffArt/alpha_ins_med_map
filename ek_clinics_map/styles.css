@@ -667,3 +667,6 @@ html, body {
   color: #6b7f8b;
 }
 .foot-views svg { opacity: .7; }
+
+/* брендовая строка в заголовке */
+.titles h1 .brand-red { color: #ce253d; font-weight: 750; }
