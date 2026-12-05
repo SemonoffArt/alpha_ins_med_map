@@ -12,6 +12,7 @@
 │  ├─ data.js                 данные (генерируется, ~3,7 МБ)
 │  ├─ manky.png               логотип в шапке
 │  ├─ favicon.ico             иконка вкладки
+│  ├─ pamyatka.pdf            памятка программы (кнопка в шапке)
 │  ├─ vendor/                 Leaflet + markercluster (локально)
 │  ├─ preview/                скриншоты
 │  └─ README.md               описание данных и приложения

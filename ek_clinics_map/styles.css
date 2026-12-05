@@ -1,4 +1,4 @@
-:root {
+﻿:root {
   --bg: #eef2f5;
   --surface: #ffffff;
   --surface-2: #f6f8fa;
@@ -512,3 +512,73 @@ html, body {
   text-decoration: none;
 }
 .card-link:hover { text-decoration: underline; }
+
+/* ---------- памятка (PDF) ---------- */
+.memo-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 38px;
+  padding: 0 13px;
+  border: 1px solid #b9e2dd;
+  border-radius: 10px;
+  background: var(--accent-soft);
+  color: #0b5f58;
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background .15s, border-color .15s, box-shadow .15s;
+}
+.memo-btn:hover { background: #d7eeeb; border-color: #9fd4cd; box-shadow: 0 2px 8px rgba(15, 118, 110, .12); }
+.memo-btn svg { flex: 0 0 auto; }
+
+.memo-card {
+  width: min(1040px, 95vw);
+  height: min(92vh, 980px);
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+.memo-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.memo-head h2 { margin: 0; font-size: 16px; letter-spacing: -.01em; flex: 1; }
+.memo-head .modal-close { position: static; flex: 0 0 auto; }
+.memo-open {
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.memo-open:hover { text-decoration: underline; }
+.memo-frame {
+  flex: 1;
+  width: 100%;
+  border: 0;
+  background: var(--surface-2);
+}
+.memo-hint {
+  margin: 0;
+  padding: 9px 18px 12px;
+  font-size: 11.5px;
+  color: var(--muted);
+  border-top: 1px solid var(--line);
+}
+.memo-hint code { font-size: 11px; }
+
+@media (max-width: 900px) {
+  .memo-btn span { display: none; }
+  .memo-btn { width: 38px; padding: 0; justify-content: center; }
+  .memo-card { height: 86vh; }
+  .memo-head { padding: 12px 14px; }
+  .memo-head h2 { font-size: 14px; }
+  .memo-open[download] { display: none; }
+}
+
+

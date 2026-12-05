@@ -611,6 +611,20 @@
     selectCity(item.dataset.city === 'all' ? null : Number(item.dataset.city));
   });
 
+  // ---------- памятка (PDF) ----------
+  var memoModal = document.getElementById('memoModal');
+  var memoFrame = document.getElementById('memoFrame');
+  document.getElementById('memoBtn').addEventListener('click', function () {
+    memoModal.hidden = false;
+    // встроенный просмотрщик PDF считает масштаб по размеру iframe,
+    // поэтому адрес ставим уже после показа окна
+    if (!memoFrame.getAttribute('src')) {
+      setTimeout(function () { memoFrame.setAttribute('src', 'pamyatka.pdf#zoom=page-width'); }, 40);
+    }
+  });
+  document.getElementById('memoClose').addEventListener('click', function () { memoModal.hidden = true; });
+  memoModal.addEventListener('click', function (e) { if (e.target === memoModal) memoModal.hidden = true; });
+
   // ---------- info ----------
   var infoModal = document.getElementById('infoModal');
   document.getElementById('infoBtn').addEventListener('click', function () { infoModal.hidden = false; });
@@ -618,7 +632,8 @@
   infoModal.addEventListener('click', function (e) { if (e.target === infoModal) infoModal.hidden = true; });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      if (!infoModal.hidden) infoModal.hidden = true;
+      if (!memoModal.hidden) memoModal.hidden = true;
+      else if (!infoModal.hidden) infoModal.hidden = true;
       else if (!cityModal.hidden) cityModal.hidden = true;
     }
   });

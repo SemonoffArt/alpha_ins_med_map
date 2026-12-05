@@ -28,6 +28,10 @@
       <div class="stat"><span id="statPoints">—</span><small>адресов</small></div>
       <div class="stat"><span id="statCities">—</span><small>городов</small></div>
     </div>
+    <button class="memo-btn" id="memoBtn" title="Памятка программы страхования">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v14H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5ZM8 12h8v1.6H8V12Zm0 3.2h8v1.6H8v-1.6Zm0 3.2h5v1.6H8v-1.6Z"/></svg>
+      <span>Памятка</span>
+    </button>
     <button class="icon-btn" id="infoBtn" aria-label="О данных" title="О данных">
       <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm-1-5h2v-6h-2v6Zm0-8h2V5h-2v2Z"/></svg>
     </button>
@@ -108,6 +112,22 @@
         <input id="citySearch" type="search" placeholder="Начните вводить название…" autocomplete="off" spellcheck="false">
       </div>
       <div class="city-list" id="cityList" role="listbox"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="memoModal" hidden>
+    <div class="modal-card memo-card" role="dialog" aria-modal="true" aria-labelledby="memoTitle">
+      <div class="memo-head">
+        <h2 id="memoTitle">Памятка программы страхования</h2>
+        <a class="memo-open" href="pamyatka.pdf" download>Скачать</a>
+        <a class="memo-open" href="pamyatka.pdf" target="_blank" rel="noopener">Открыть в новой вкладке ↗</a>
+        <button class="modal-close" id="memoClose" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4L10.6 10.6l6.3-6.3z"/></svg>
+        </button>
+      </div>
+      <iframe id="memoFrame" class="memo-frame" title="Памятка программы страхования"></iframe>
+      <p class="memo-hint">13 страниц. Если PDF не открылся внутри страницы, воспользуйтесь ссылками «Скачать» или «Открыть в новой вкладке».
+        Файл: <code>pamyatka.pdf</code>.</p>
     </div>
   </div>
 
