@@ -528,17 +528,20 @@ html, body {
   align-items: center;
   gap: 7px;
   height: 38px;
-  padding: 0 13px;
-  border: 1px solid #b9e2dd;
+  padding: 0 14px;
+  border: 1px solid #ce253d;
   border-radius: 10px;
-  background: var(--accent-soft);
-  color: #0b5f58;
+  background: #ce253d;
+  color: #fff;
   font-size: 13px;
-  font-weight: 600;
+  font-weight: 650;
   cursor: pointer;
+  box-shadow: 0 2px 8px rgba(206, 37, 61, .18);
   transition: background .15s, border-color .15s, box-shadow .15s;
 }
-.memo-btn:hover { background: #d7eeeb; border-color: #9fd4cd; box-shadow: 0 2px 8px rgba(15, 118, 110, .12); }
+.memo-btn:hover { background: #b3122e; border-color: #b3122e; box-shadow: 0 4px 12px rgba(206, 37, 61, .26); }
+.memo-btn:active { background: #9c0f27; }
+.memo-btn:focus-visible { outline: 2px solid #ce253d; outline-offset: 2px; }
 .memo-btn svg { flex: 0 0 auto; }
 
 .memo-card {
@@ -670,3 +673,4 @@ html, body {
 
 /* брендовая строка в заголовке */
 .titles h1 .brand-red { color: #ce253d; font-weight: 750; }
+
