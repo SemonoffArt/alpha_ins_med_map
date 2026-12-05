@@ -1,4 +1,4 @@
-# Клиники на карте
+﻿# Клиники на карте
 
 Проект: интерактивная карта клиник из файла «Клиники по программе.xlsx».
 
@@ -40,3 +40,6 @@ python merge_all.py        # всё -> ek_clinics_map/data.js
 
 `geocode_addr.mjs` поддерживает переменную окружения `MIN_CITIES` — порог по числу клиник в городе
 (по умолчанию 300). Пример: `MIN_CITIES=100 node geocode_addr.mjs`.
+## Автор
+
+**Семёнов Артемий** — GitHub: https://github.com/SemonoffArt · Сайт: https://semonoffart.github.io/
