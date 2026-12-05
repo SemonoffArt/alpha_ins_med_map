@@ -1,4 +1,4 @@
-﻿/* Клиники по программе — карта России с выбором населённого пункта */
+/* Клиники по программе — карта России с выбором населённого пункта */
 (function () {
   'use strict';
 
@@ -533,6 +533,23 @@
     });
   });
 
+  // ---------- подсказка о типах доступа ----------
+  var accessBtn = document.getElementById('accessHelp');
+  var accessPop = document.getElementById('accessPop');
+
+  function setAccessPop(open) {
+    accessPop.hidden = !open;
+    accessBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  accessBtn.addEventListener('click', function (e) {
+    e.stopPropagation();
+    setAccessPop(accessPop.hidden);
+  });
+  accessPop.addEventListener('click', function (e) { e.stopPropagation(); });
+  document.addEventListener('click', function () {
+    if (!accessPop.hidden) setAccessPop(false);
+  });
+
   document.getElementById('fitBtn').addEventListener('click', function () {
     if (state.cityId === null) { map.flyTo(RU_CENTER, RU_ZOOM, { duration: 0.6 }); return; }
     if (!visiblePoints.length) return;
@@ -635,6 +652,7 @@
       if (!memoModal.hidden) memoModal.hidden = true;
       else if (!infoModal.hidden) infoModal.hidden = true;
       else if (!cityModal.hidden) cityModal.hidden = true;
+      else if (!accessPop.hidden) setAccessPop(false);
     }
   });
 
