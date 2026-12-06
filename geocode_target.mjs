@@ -39,6 +39,9 @@ const TYPO = [
   [/Линхвоина/gi, 'Линховоина'],
   [/Стоителей/gi, 'Строителей'],
   [/Хахолова/gi, 'Хахалова'],
+  [/В\.И\.\s*Ленина/gi, 'Ленина'],
+  [/^станция\s+/i, ''],
+  [/пр\.\s*Ильича/gi, 'проспект Ильича'],
 ];
 
 function normStreet(raw, city) {
@@ -46,6 +49,13 @@ function normStreet(raw, city) {
   s = s.replace(/^(край|обл\.?|область|респ\.?|республика)\s*[А-Яа-яЁё\-]*\.?,?\s*/i, '');
   if (city) s = s.replace(new RegExp('^' + city.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '\\s*,?\\s*', 'i'), '');
   s = s.replace(/^(г\.?|город)\s+/i, '').trim();
+  // "Салда, пр-кт Ленина" -> убираем слово из названия города в начале улицы
+  if (city) {
+    for (const w of city.toLowerCase().split(/[\s\-]+/)) {
+      if (w.length > 3) s = s.replace(new RegExp('^' + w + '\\s*,\\s*', 'i'), '');
+    }
+  }
+  s = s.replace(/^(?:ул\.?\s+)?([А-Яа-яЁё]+),\s*ш\.\s*$/i, '$1 шоссе');
   for (const [re, rep] of TYPO) s = s.replace(re, rep);
   // "ул. М.Горького/Дантона/Ан.Сергеева" -> first street only
   s = s.split(/\s*\/\s*/)[0];
@@ -54,7 +64,7 @@ function normStreet(raw, city) {
   s = s.replace(/НОстровского/g, 'Н. Островского');
   s = s.replace(/,\s*(д|дом|д\.)\s*$/i, '');
   s = s.replace(/\s+/g, ' ').trim();
-  s = s.replace(/\bул\.?\s+(?=(шоссе|пр-кт|проспект|пер|наб|бул|пл|тракт|туп|проезд))/i, '');
+  s = s.replace(/(^|\s)ул\.?\s+(?=(шоссе|пр-кт|проспект|пер|наб|бул|пл|тракт|туп|проезд))/i, '');
   s = s.replace(/^мкр\.?\s+/i, 'микрорайон ');
   for (const [re, rep] of TYPE) { if (re.test(s)) { s = s.replace(re, rep); break; } }
   return s.replace(/^,\s*/, '').replace(/\s+/g, ' ').trim();
@@ -76,6 +86,13 @@ async function geocode(query) {
     }
   }
   return null;
+}
+
+if (process.env.SELFTEST) {
+  for (const s of ['ул. пр-кт уральский', 'ул. Северное, ш.', 'станция Старатель', 'Салда, пр-кт Ленина', 'пр-кт В.И. Ленина', 'ул. пр.Ильича']) {
+    console.log(JSON.stringify(s), '->', JSON.stringify(normStreet(s, 'Нижний Тагил')));
+  }
+  process.exit(0);
 }
 
 const jobs = [];
@@ -131,6 +148,10 @@ for (const job of jobs) {
 }
 fs.writeFileSync(OUT, JSON.stringify(cache), 'utf8');
 console.log('DONE', fixed, 'of', jobs.length);
+
+
+
+
 
 
 
