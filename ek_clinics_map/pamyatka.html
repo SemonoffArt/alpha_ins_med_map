@@ -1,0 +1,277 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Памятка застрахованного — ДМС АО «Павлик»</title>
+<style>
+  :root {
+    --ink: #14242e;
+    --muted: #667c8a;
+    --line: #e2e8ee;
+    --accent: #0f766e;
+    --accent-soft: #e0f2f0;
+    --red: #b3122e;
+    --bg: #ffffff;
+    --surface: #f6f8fa;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 28px 30px 40px;
+    background: var(--bg);
+    color: var(--ink);
+    font: 14px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  .doc { max-width: 860px; margin: 0 auto; }
+
+  .head { display: flex; align-items: flex-start; gap: 18px; padding-bottom: 18px; border-bottom: 2px solid var(--red); }
+  .mark {
+    flex: 0 0 auto;
+    width: 54px; height: 54px;
+    border-radius: 13px;
+    background: var(--red);
+    color: #fff;
+    display: grid; place-items: center;
+    font-weight: 800; font-size: 26px;
+    letter-spacing: -.03em;
+  }
+  .head h1 { margin: 0 0 4px; font-size: 21px; letter-spacing: -.015em; line-height: 1.25; }
+  .head p { margin: 0; color: var(--muted); font-size: 13px; }
+  .head .tag {
+    display: inline-block; margin-top: 8px; padding: 3px 9px;
+    border-radius: 999px; background: var(--accent-soft); color: #0b5f58;
+    font-size: 11.5px; font-weight: 650;
+  }
+
+  h2 { font-size: 15px; margin: 26px 0 10px; letter-spacing: -.01em; }
+  h2 .num {
+    display: inline-grid; place-items: center;
+    width: 20px; height: 20px; margin-right: 8px;
+    border-radius: 50%; background: var(--accent); color: #fff;
+    font-size: 11px; font-weight: 700; vertical-align: 1px;
+  }
+  p { margin: 0 0 10px; }
+  .muted { color: var(--muted); }
+
+  .callout {
+    display: flex; gap: 12px;
+    padding: 14px 16px; margin: 14px 0 4px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-left: 3px solid var(--accent);
+    border-radius: 12px;
+  }
+  .callout > div > b:first-child { display: block; margin-bottom: 3px; }
+  .callout .big { font-size: 17px; font-weight: 750; letter-spacing: .01em; color: #0b5f58; }
+  .callout.accent-red { border-left-color: var(--red); background: #fdf3f4; }
+  .callout.accent-red b { margin-bottom: 6px; }
+  .callout.accent-red p { margin: 0 0 6px; font-size: 12.5px; line-height: 1.45; color: #33474f; }
+  .callout.accent-red .small { font-size: 11.5px; margin-bottom: 0; }
+  ul.plain { margin: 0 0 6px; padding-left: 18px; }
+  ul.plain li { font-size: 12.5px; color: #33474f; margin-bottom: 3px; }
+
+  .steps { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .step {
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: #fff;
+  }
+  .step b { display: block; font-size: 13.5px; margin-bottom: 3px; }
+  .step span { font-size: 12.5px; color: var(--muted); }
+
+  .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .card {
+    padding: 13px 15px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--surface);
+  }
+  .card h3 { margin: 0 0 6px; font-size: 13.5px; }
+  .card ul { margin: 0; padding-left: 16px; }
+  .card li { font-size: 12.5px; margin-bottom: 3px; color: #33474f; }
+
+  .limits { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; }
+  .limits div { display: grid; grid-template-columns: 46% 54%; gap: 0; border-top: 1px solid var(--line); }
+  .limits div:first-child { border-top: 0; }
+  .limits span { padding: 8px 13px; font-size: 12.5px; }
+  .limits span:first-child { color: #33474f; background: var(--surface); }
+  .limits span:last-child { color: var(--ink); }
+
+  .no { margin: 0; padding-left: 18px; }
+  .no li { font-size: 12.5px; margin-bottom: 4px; }
+  .note { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  .foot {
+    margin-top: 26px; padding-top: 14px;
+    border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 10px 18px;
+    align-items: center; justify-content: space-between;
+    font-size: 12px; color: var(--muted);
+  }
+  .foot a { color: var(--accent); font-weight: 600; text-decoration: none; }
+  .foot a:hover { text-decoration: underline; }
+
+  @media (max-width: 640px) {
+    body { padding: 20px 16px 30px; }
+    .steps, .cards { grid-template-columns: 1fr; }
+    .limits div { grid-template-columns: 1fr; }
+    .limits span:first-child { padding-bottom: 2px; background: transparent; font-weight: 600; }
+    .limits span:last-child { padding-top: 0; }
+  }
+  @media print {
+    body { padding: 0; }
+    .foot a { color: inherit; }
+    .foot .dl { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="doc">
+
+  <div class="head">
+    <div class="mark">А</div>
+    <div>
+      <h1>Памятка застрахованного по программе ДМС</h1>
+      <p>АО «АльфаСтрахование» · программа добровольного медицинского страхования для сотрудников АО «Павлик»</p>
+      <span class="tag">Регион обслуживания: Магадан</span>
+    </div>
+  </div>
+
+  <h2><span class="num">1</span>Как получить медицинскую помощь</h2>
+  <div class="steps">
+    <div class="step">
+      <b>Обращайтесь напрямую в клинику</b>
+      <span>Выберите медицинское учреждение из перечня программы на карте и запишитесь по телефону клиники. Направление от страховщика не нужно.</span>
+    </div>
+    <div class="step">
+      <b>Возьмите с собой</b>
+      <span>Полис ДМС и документ, удостоверяющий личность. В ряде учреждений дополнительно нужен пропуск.</span>
+    </div>
+    <div class="step">
+      <b>Если помощь не по программе</b>
+      <span>Позвоните на медицинский пульт, не покидая учреждение: страховщик согласует услугу или предложит другую клинику.</span>
+    </div>
+    <div class="step">
+      <b>Экстренный случай</b>
+      <span>Помощь могут оказать в ближайшем государственном или муниципальном учреждении, а затем сообщить об этом страховщику.</span>
+    </div>
+  </div>
+
+  <div class="callout">
+    <div>
+      <b>Круглосуточный медицинский пульт</b>
+      <span class="big">8 800 6000 109</span>
+      <div class="muted" style="font-size:12.5px;margin-top:4px">
+        Pavlik-Gold@alfastrah.ru · за рубежом: +7 (495) 987-17-75, +7 (495) 987-17-76
+      </div>
+    </div>
+  </div>
+
+  <div class="callout accent-red">
+    <div>
+      <b>Карта клиник в личном кабинете «АльфаСтрахование»</b>
+      <p>Чтобы карта и список медицинских учреждений в личном кабинете заработали, напишите письмо на
+        <b>Pavlik-Gold@alfastrah.ru</b> и укажите в нём:</p>
+      <ul class="plain">
+        <li>новый город приписки — <b>по умолчанию Магадан</b>;</li>
+        <li>номер полиса ДМС.</li>
+      </ul>
+      <p class="muted small">После обновления данных в личном кабинете карта будет привязана к указанному городу.
+        Если город не менялся, достаточно убедиться, что в кабинете выбран Магадан.</p>
+    </div>
+  </div>
+
+  <h2><span class="num">2</span>Что входит в программу</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Амбулаторно-поликлиническая помощь</h3>
+      <ul>
+        <li>Приёмы врачей: терапевт, кардиолог, невролог, хирург, офтальмолог, оториноларинголог, гастроэнтеролог, гинеколог, уролог, эндокринолог, дерматолог, онколог (до установления диагноза) и другие специалисты</li>
+        <li>Лабораторная и инструментальная диагностика, функциональные исследования</li>
+        <li>Листки временной нетрудоспособности, рецепты (кроме льготных), справки и выписки</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Стоматология</h3>
+      <ul>
+        <li>Терапия, хирургия, пародонтология, приём ортопеда</li>
+        <li>Рентген и радиовизиография, ортопантомография при лечении 3 и более зубов</li>
+        <li>Анестезия, лечение кариеса и осложнений, удаление зубов, снятие отложений (Air-Flow — 1 раз за срок договора)</li>
+        <li>Восстановление 1 зуба за страховой период при разрушении более 50 %</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Помощь на дому</h3>
+      <ul>
+        <li>Первичный и повторный осмотр терапевтом на дому, если состояние не позволяет прийти в клинику</li>
+        <li>Оформление листка нетрудоспособности и рецептов</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Скорая и экстренный стационар</h3>
+      <ul>
+        <li>Вызов бригады скорой помощи через пульт 8 800 6000 109, круглосуточно в границах городов</li>
+        <li>Экстренная госпитализация, палата на 2–3 места, питание, медикаментозная терапия, диагностика, консультации специалистов</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Телемедицина «Доктор рядом»</h3>
+      <ul>
+        <li>Консультации дежурных врачей круглосуточно, узких специалистов — по записи</li>
+        <li>Регистрация на dr-telemed.ru или в приложении «Доктор рядом. Телемед»</li>
+        <li>Поддержка сервиса: 8 800 550-69-79, +7 (495) 230-03-09</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Дополнительные сервисы</h3>
+      <ul>
+        <li>«Второе медицинское мнение» — 1 раз в год: кардиология, неврология, нефрология, травматология, ортопедия, онкология</li>
+        <li>«OncoCare» — сопровождение при впервые выявленном онкологическом заболевании</li>
+        <li>Психологическая поддержка: 8 800 775-95-58</li>
+        <li>Справки для бассейна и санаторно-курортные карты, справка 095/у, вакцинация от гриппа 1 раз в год</li>
+      </ul>
+    </div>
+  </div>
+
+  <h2><span class="num">3</span>Правила и ограничения</h2>
+  <div class="limits">
+    <div><span>Компьютерная и магнитно-резонансная томография, радиоизотопные исследования</span><span>Только по предварительному согласованию со страховщиком</span></div>
+    <div><span>Физиотерапия, массаж, ЛФК</span><span>До 20 процедур и до 10 сеансов массажа на каждое заболевание</span></div>
+    <div><span>Стоматология с франшизой 25 %</span><span>Подключается в личном кабинете alfastrah.ru или «АльфаМобайл»; доступ через 5 рабочих дней после активации</span></div>
+    <div><span>Беременность</span><span>Ведение до 8 недель</span></div>
+    <div><span>Сахарный диабет 2 типа</span><span>Амбулаторные услуги, кроме осложнений</span></div>
+    <div><span>Зубопротезирование</span><span>Без имплантации и драгметаллов, только при травме в период действия договора</span></div>
+    <div><span>Необоснованный вызов скорой</span><span>Расходы возмещает застрахованный</span></div>
+    <div><span>Стационарное лечение</span><span>Оплачивается только по поводу заболевания, ставшего причиной госпитализации</span></div>
+  </div>
+
+  <h2><span class="num">4</span>Что не покрывается</h2>
+  <ul class="no">
+    <li>Онкологические заболевания вне программы «OncoCare»; врождённые аномалии и наследственные заболевания</li>
+    <li>Психические расстройства, алкогольная и наркотическая зависимость; травмы в состоянии опьянения, умышленные повреждения</li>
+    <li>ВИЧ-инфекция, туберкулёз, гепатиты, особо опасные инфекции, ЗППП сверх объёма программы</li>
+    <li>Трансплантация органов и тканей, имплантация, протезирование; бесплодие и импотенция</li>
+    <li>Косметология и эстетическая медицина, коррекция зрения и слуха, ортодонтия и дентальная имплантация</li>
+    <li>Профосмотры, диспансеризация, справки для оружия, спорта, поступления в вузы; вакцинация сверх программы</li>
+    <li>Услуги без назначения врача, реабилитационные и оздоровительные программы, бассейн, сауна, тренажёры</li>
+  </ul>
+  <p class="note">Полный перечень исключений — в исходном документе (PDF) и в программе страхования.</p>
+
+  <h2><span class="num">5</span>Если помощь оплачена самостоятельно</h2>
+  <p>Возмещение возможно, если в населённом пункте у страховщика нет договора с клиникой. Заявление подаётся
+     не позднее 3 месяцев после получения услуг, решение — в течение 15 рабочих дней. Нужны: заявление,
+     договор на платные услуги, кассовый чек, выписка из медицинской карты с печатью учреждения и копия лицензии.</p>
+
+  <div class="foot">
+    <span>Документ носит информационный характер и не заменяет условия договора страхования.</span>
+    <span class="dl"><a href="pamyatka.pdf" target="_blank" rel="noopener">Скачать памятку в PDF ↗</a></span>
+  </div>
+
+</div>
+</body>
+</html>
+
+

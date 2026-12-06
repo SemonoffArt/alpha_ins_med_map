@@ -1,0 +1,210 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>АльфаСтрахование — клиники по ДМС для АО «Павлик»</title>
+<link rel="icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" href="manky.png">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
+<link rel="stylesheet" href="vendor/markercluster/MarkerCluster.css">
+<link rel="stylesheet" href="vendor/markercluster/MarkerCluster.Default.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">
+        <img src="manky.png" alt="">
+      </div>
+      <div class="titles">
+        <h1><span class="brand-red">АльфаСтрахование</span>: клиники по ДМС для АО «Павлик»</h1>
+        <p id="subtitle">Карта медицинских учреждений программы</p>
+      </div>
+    </div>
+    <div class="topstats">
+      <div class="stat"><span id="statClinics">—</span><small>клиник</small></div>
+      <div class="stat"><span id="statPoints">—</span><small>адресов</small></div>
+      <div class="stat"><span id="statCities">—</span><small>городов</small></div>
+    </div>
+    <button class="memo-btn" id="memoBtn" title="Памятка программы страхования">
+      <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M6 2h8l6 6v14H6a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2Zm7 1.5V9h5.5L13 3.5ZM8 12h8v1.6H8V12Zm0 3.2h8v1.6H8v-1.6Zm0 3.2h5v1.6H8v-1.6Z"/></svg>
+      <span>Памятка</span>
+    </button>
+    <button class="icon-btn" id="infoBtn" aria-label="О данных" title="О данных">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm-1-5h2v-6h-2v6Zm0-8h2V5h-2v2Z"/></svg>
+    </button>
+    <button class="icon-btn mobile-only" id="togglePanel" aria-label="Показать список">
+      <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M4 6h16v2H4V6Zm0 5h16v2H4v-2Zm0 5h16v2H4v-2Z"/></svg>
+    </button>
+  </header>
+
+  <aside class="panel" id="panel">
+    <div class="panel-head">
+      <button class="city-select" id="cityBtn" aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" width="18" height="18" class="cs-icon"><path fill="currentColor" d="M12 2c-3.9 0-7 3.1-7 7 0 5.2 7 13 7 13s7-7.8 7-13c0-3.9-3.1-7-7-7Zm0 9a2 2 0 1 1 0-4 2 2 0 0 1 0 4Z"/></svg>
+        <span class="cs-text">
+          <small>Населённый пункт</small>
+          <b id="cityName">Все города</b>
+        </span>
+        <span class="cs-count" id="cityCount"></span>
+        <svg viewBox="0 0 24 24" width="16" height="16" class="cs-chevron"><path fill="currentColor" d="M7 10l5 5 5-5H7Z"/></svg>
+      </button>
+
+      <div class="search">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 1 0 3.5 10.9l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
+        <input id="search" type="search" placeholder="Клиника или улица…" autocomplete="off" spellcheck="false">
+        <button class="clear" id="clearSearch" hidden aria-label="Очистить">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4L10.6 10.6l6.3-6.3z"/></svg>
+        </button>
+      </div>
+
+      <div class="filters">
+        <div class="segmented" role="group" aria-label="Тип доступа">
+          <button data-access="all" class="active">Все</button>
+          <button data-access="прямой" title="Обслуживание напрямую по полису ДМС">Прямой</button>
+          <button data-access="по гп" title="Обслуживание по гарантийному письму страховщика">По ГП</button>
+        </div>
+        <button class="access-help" id="accessHelp" aria-expanded="false"
+                aria-label="Что означают «Прямой доступ» и «По ГП»" title="Что означают «Прямой доступ» и «По ГП»">
+          <svg viewBox="0 0 24 24" width="16" height="16"><path fill="currentColor" d="M11 18h2v-2h-2v2Zm1-16a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm0 18a8 8 0 1 1 0-16 8 8 0 0 1 0 16Zm0-14a5 5 0 0 0-5 5h2a3 3 0 1 1 3 3c-.6 0-1 .4-1 1v2h2v-1.1A5 5 0 0 0 12 6Z"/></svg>
+        </button>
+
+        <div class="access-pop" id="accessPop" hidden role="dialog" aria-labelledby="accessPopTitle">
+          <h4 id="accessPopTitle">Типы доступа в программе</h4>
+          <div class="ap-item">
+            <span class="badge direct">Прямой доступ</span>
+            <p>Клиника принимает застрахованного <b>напрямую по полису ДМС</b>: записываетесь и приходите,
+              счёт за услуги клиника выставляет страховщику. Согласование и гарантийное письмо не нужны.</p>
+          </div>
+          <div class="ap-item">
+            <span class="badge gp">По ГП</span>
+            <p>Обслуживание <b>по гарантийному письму</b>: страховщик подтверждает объём и стоимость услуг
+              и направляет клинике письмо-гарантию оплаты. В части клиник такая схема требует
+              предварительного обращения на медицинский пульт.</p>
+          </div>
+          <p class="ap-note">Разделение взято из колонки «Унифицированный Доступ (прямой/по ГП)» исходной
+            таблицы. Порядок обращения уточняйте у страховщика: <b>8 800 6000 109</b>.</p>
+        </div>
+      </div>
+
+      <div class="resultbar">
+        <span id="resultText">Загрузка…</span>
+        <button id="resetBtn" class="link" hidden>Сбросить</button>
+      </div>
+    </div>
+
+    <div class="list" id="list" role="list"></div>
+    <div class="panel-foot">
+      <div class="foot-row"><span>Данные: «Клиники по программе.xlsx»</span><span>Карта: © OpenStreetMap, HOT, Esri</span></div>
+      <div class="foot-author">
+        <span>Автор: Семёнов Артемий</span>
+        <a href="https://github.com/SemonoffArt" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://semonoffart.github.io/" target="_blank" rel="noopener">semonoffart.github.io</a>
+        <span class="foot-views" id="visitCounter" hidden>
+          <svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path fill="currentColor" d="M12 5c-5 0-9 4.5-10 7 1 2.5 5 7 10 7s9-4.5 10-7c-1-2.5-5-7-10-7Zm0 12a5 5 0 1 1 0-10 5 5 0 0 1 0 10Zm0-8a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/></svg>
+          <span id="visitCountText">просмотров</span>
+        </span>
+      </div>
+    </div>
+  </aside>
+
+  <main class="map-wrap">
+    <div id="map"></div>
+    <div class="map-legend">
+      <div><i class="dot direct"></i> Прямой доступ</div>
+      <div><i class="dot gp"></i> По ГП</div>
+    </div>
+    <div class="map-tools">
+      <button id="locateBtn" title="Показать мой город">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm8.9 3a9 9 0 0 0-7.9-7.9V1h-2v2.1A9 9 0 0 0 3.1 11H1v2h2.1a9 9 0 0 0 7.9 7.9V23h2v-2.1a9 9 0 0 0 7.9-7.9H23v-2h-2.1ZM12 19a7 7 0 1 1 0-14 7 7 0 0 1 0 14Z"/></svg>
+      </button>
+      <button id="fitBtn" title="Показать всё в выбранном городе">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M4 4h6v2H6v4H4V4Zm10 0h6v6h-2V6h-4V4ZM4 14h2v4h4v2H4v-6Zm14 0h2v6h-6v-2h4v-4Z"/></svg>
+      </button>
+    </div>
+    <div id="mapStatus" class="map-status" hidden></div>
+  </main>
+
+  <!-- выбор населённого пункта -->
+  <div class="modal" id="cityModal" hidden>
+    <div class="modal-card city-modal" role="dialog" aria-modal="true" aria-labelledby="cityModalTitle">
+      <div class="city-modal-head">
+        <h2 id="cityModalTitle">Выберите населённый пункт</h2>
+        <button class="modal-close" id="cityClose" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4L10.6 10.6l6.3-6.3z"/></svg>
+        </button>
+      </div>
+      <div class="search city-search">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M10 4a6 6 0 1 0 3.5 10.9l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4Zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8Z"/></svg>
+        <input id="citySearch" type="search" placeholder="Начните вводить название…" autocomplete="off" spellcheck="false">
+      </div>
+      <div class="city-list" id="cityList" role="listbox"></div>
+    </div>
+  </div>
+
+  <div class="modal" id="memoModal" hidden>
+    <div class="modal-card memo-card" role="dialog" aria-modal="true" aria-labelledby="memoTitle">
+      <div class="memo-head">
+        <h2 id="memoTitle">Памятка застрахованного</h2>
+        <a class="memo-open" href="pamyatka.pdf" target="_blank" rel="noopener">PDF</a>
+        <a class="memo-open" href="pamyatka.html" target="_blank" rel="noopener">Открыть в новой вкладке ↗</a>
+        <button class="modal-close" id="memoClose" aria-label="Закрыть">
+          <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4L10.6 10.6l6.3-6.3z"/></svg>
+        </button>
+      </div>
+      <iframe id="memoFrame" class="memo-frame" title="Памятка застрахованного"></iframe>
+      <p class="memo-hint">Краткая выжимка по программе ДМС: как получить помощь, что входит, ограничения и контакты.</p>
+    </div>
+  </div>
+
+  <div class="modal" id="infoModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+      <button class="modal-close" id="infoClose" aria-label="Закрыть">
+        <svg viewBox="0 0 24 24" width="18" height="18"><path fill="currentColor" d="M18.3 5.7 12 12l6.3 6.3-1.4 1.4L10.6 13.4 4.3 19.7 2.9 18.3 9.2 12 2.9 5.7l1.4-1.4L10.6 10.6l6.3-6.3z"/></svg>
+      </button>
+      <h2 id="infoTitle">О данных</h2>
+      <p>Приложение собрано из файла <b>«Клиники по программе.xlsx»</b> целиком: <b id="infoTotals">—</b>.
+        Города определялись по колонке «Город», а там, где она пустая — по адресу.</p>
+      <ul>
+        <li><b>Прямой доступ</b> — клиника принимает по полису ДМС напрямую, без гарантийного письма;
+          <b>По ГП</b> — обслуживание по гарантийному письму страховщика. Подробная расшифровка — по кнопке «?»
+          рядом с фильтром типа доступа. Значения взяты из колонки «Унифицированный Доступ».</li>
+        <li>Коды из колонки «Риски» (п, с, г, в, э, а) сохранены в данных, но в карточках не показываются: расшифровки к ним в исходном файле нет.</li>
+        <li>Кнопка над поиском открывает выбор населённого пункта; в режиме «Все города» на карте — города, размер точки соответствует числу клиник.</li>
+        <li>Точные адреса есть у каждой клиники в карточке списка. <b>8 249 клиник</b> (81 город, включая Москву, Санкт-Петербург, Екатеринбург, Сочи, Иркутск, Красноярск, Челябинск, Омск, Томск, Магадан, Улан-Удэ, Железногорск, всю Свердловскую область и все города-миллионники) геокодированы до дома; остальные показаны точкой в центре города, а ссылка «найти адрес на карте» в карточке открывает точный адрес в Яндекс.Картах.</li>
+        <li>Подложка «Улицы OSM» — живые тайлы OpenStreetMap, обновляются вскоре после правок базы.</li>
+        <li>Счётчик просмотров в подвале — внешний сервис visitorbadge.io: без cookie, без персональных данных;
+          при недоступности сервиса просто не показывается.</li>
+      </ul>
+      <p class="muted">Данные не являются медицинской рекомендацией. Проверяйте актуальность адреса и участие клиники в программе.</p>
+      <div class="author-card">
+        <div class="author-name">Семёнов Артемий</div>
+        <div class="author-role">автор проекта</div>
+        <div class="author-links">
+          <a href="https://github.com/SemonoffArt" target="_blank" rel="noopener">
+            <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.34c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.05-.49.05-.49.8.06 1.23.83 1.23.83.72 1.23 1.88.87 2.34.67.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.03 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.28.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.19c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+            github.com/SemonoffArt
+          </a>
+          <a href="https://semonoffart.github.io/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20Zm6.9 6h-2.3a15 15 0 0 0-1.1-2.8A8 8 0 0 1 18.9 8ZM12 4.1c.6.9 1.1 1.9 1.5 3.9h-3c.4-2 .9-3 1.5-3.9ZM4.3 14a7.9 7.9 0 0 1 0-4h2.6a19 19 0 0 0 0 4H4.3Zm.8 2h2.3c.3 1 .6 1.9 1.1 2.8A8 8 0 0 1 5.1 16Zm2.3-8H5.1a8 8 0 0 1 3.4-2.8A15 15 0 0 0 7.4 8ZM12 19.9c-.6-.9-1.1-1.9-1.5-3.9h3c-.4 2-.9 3-1.5 3.9ZM14 14h-4a17 17 0 0 1 0-4h4a17 17 0 0 1 0 4Zm.5 4.8c.5-.9.8-1.8 1.1-2.8h2.3a8 8 0 0 1-3.4 2.8Zm1.5-4.8a19 19 0 0 0 0-4h2.6a7.9 7.9 0 0 1 0 4h-2.6Z"/></svg>
+            semonoffart.github.io
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="vendor/leaflet/leaflet.js"></script>
+<script src="vendor/markercluster/leaflet.markercluster.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
+
+
+
+
+
